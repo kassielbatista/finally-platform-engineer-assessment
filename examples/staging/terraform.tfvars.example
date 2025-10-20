@@ -1,0 +1,24 @@
+# Example terraform.tfvars for Staging Environment
+# Copy this file to terraform.tfvars and update with real values
+
+aws_region = "us-east-1"
+
+# Replace with real VPC ID
+vpc_id = "vpc-0123456789abcdef0"
+
+# Replace with real ALB security group ID
+alb_security_group_id = "sg-0123456789abcdef0"
+
+# Replace with real Docker image URI
+# Use specific version tags, not 'latest'
+docker_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/ai-service:v1.0.0"
+
+# Replace with real secret ARNs from AWS Secrets Manager
+database_url_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:staging/ai-service/db-url-AbCdEf"
+api_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:staging/ai-service/api-key-GhIjKl"
+
+# Optional: Uncomment if deploying full ECS Service
+# ecs_cluster_id = "arn:aws:ecs:us-east-1:123456789012:cluster/staging-cluster"
+# private_subnet_ids = ["subnet-abc123", "subnet-def456"]
+# target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/ai-service-staging/1234567890abcdef"
+

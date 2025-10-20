@@ -1,0 +1,27 @@
+# Example terraform.tfvars for Production Environment
+# Copy this file to terraform.tfvars and update with real values
+
+aws_region = "us-east-1"
+
+# Replace with real production VPC ID
+vpc_id = "vpc-0fedcba9876543210"
+
+# Replace with real production ALB security group ID
+alb_security_group_id = "sg-0fedcba9876543210"
+
+# Replace with real Docker image URI
+# IMPORTANT: Always use specific version tags in production, NEVER 'latest'
+docker_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/ai-service:v1.2.3"
+
+# Replace with real production secret ARNs from AWS Secrets Manager
+database_url_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:production/ai-service/db-url-MnOpQr"
+api_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:production/ai-service/api-key-StUvWx"
+encryption_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:production/ai-service/encryption-key-YzAbCd"
+datadog_api_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:production/datadog/api-key-EfGhIj"
+
+# Optional: Uncomment if deploying full ECS Service
+# ecs_cluster_id = "arn:aws:ecs:us-east-1:123456789012:cluster/production-cluster"
+# ecs_cluster_name = "production-cluster"
+# private_subnet_ids = ["subnet-prod-1", "subnet-prod-2", "subnet-prod-3"]
+# target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/ai-service-prod/1234567890abcdef"
+
